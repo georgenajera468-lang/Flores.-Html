@@ -1,0 +1,72 @@
+// Sincronizar las letras con la canción
+var audio = document.querySelector("audio");
+var lyrics = document.querySelector("#lyrics");
+
+// Array de objetos que contiene cada línea y su tiempo de aparición en segundos
+var lyricsData = [
+  { text: "Un navengante siempre busca su norte", time: 4 },
+  { text: "Tú eres el norte", time: 8 },
+  { text: "Tantas luces que hay", time: 15 },
+  { text: "Pero en el mar solo una prevalece", time: 18 },
+  { text: "Que todo el esfuerzo que has puesto", time: 23 },
+  { text: "Merece todo de este mundo", time: 26 },
+  { text: "O mejor, lo que Dios puede entregarte", time: 28 },
+  { text: "Tú esfuerzo Dios lo ha visto", time: 33 },
+  { text: "Aunque todo suena como un", time: 36 },
+  { text: "Gone, gone, gone", time: 39 },
+  { text: "Te llevo en cada escrito", time: 41 },
+  { text: "Animo, lo vas a lograr", time: 43 },
+  { text: "Aunque no este fisicamente a tu lado", time: 47 },
+  { text: "Mi corazon cada noche si lo esta", time: 50 },
+  { text: "O, mira un catalogo, este perfume huele rico", time: 57 },
+  { text: "Pruebe", time: 58 },
+  { text: "Jorge, portese serio, eso estaba en la basura", time: 60 },
+  { text: "Pero igual, huele delicioso", time: 65 },
+  { text: "Quiero que nunca te vuelvas a sentir sola", time: 69 },
+  { text: "Porque yo siempre estare para ti", time: 73 },
+  { text: "Dios te ha sonreido", time: 76 },
+  { text: "Tu padre Otoniel, esta orgulloso de ti", time: 80 },
+  { text: "Yo tambien lo estoy", time: 84 },
+  { text: "Perdoname por las veces que actue como un tonto", time: 88 },
+  { text: "Pero dejame decirte que ese tonto, siempre le comentaba a Dios de ti", time: 94 },
+  { text: "Yo se que lo vas a lograr", time: 98 },
+  { text: "Demuestrale al sol, lo que tus ojos pueden hacer", time: 106 },
+];
+
+// Animar las letras
+function updateLyrics() {
+  var time = Math.floor(audio.currentTime);
+  var currentLine = lyricsData.find(
+    (line) => time >= line.time && time < line.time + 6
+  );
+
+  if (currentLine) {
+    // Calcula la opacidad basada en el tiempo en la línea actual
+    var fadeInDuration = 0.1; // Duración del efecto de aparición en segundos
+    var opacity = Math.min(1, (time - currentLine.time) / fadeInDuration);
+
+    // Aplica el efecto de aparición
+    lyrics.style.opacity = opacity;
+    lyrics.innerHTML = currentLine.text;
+  } else {
+    // Restablece la opacidad y el contenido si no hay una línea actual
+    lyrics.style.opacity = 0;
+    lyrics.innerHTML = "";
+  }
+}
+
+setInterval(updateLyrics, 1000);
+
+//funcion titulo
+// Función para ocultar el título después de 216 segundos
+function ocultarTitulo() {
+  var titulo = document.querySelector(".titulo");
+  titulo.style.animation =
+    "fadeOut 3s ease-in-out forwards"; /* Duración y función de temporización de la desaparición */
+  setTimeout(function () {
+    titulo.style.display = "none";
+  }, 3000); // Espera 3 segundos antes de ocultar completamente
+}
+
+// Llama a la función después de 216 segundos (216,000 milisegundos)
+setTimeout(ocultarTitulo, 216000);
